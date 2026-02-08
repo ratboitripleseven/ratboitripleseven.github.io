@@ -1,371 +1,321 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ratboitripleseven</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-  </head>
-  <body>
-    <nav id="desktop-nav">
-      <div class="logo">Adjie Salman</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adjie Salman – Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #0f1a2e;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --pill: #13233f;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #0b1220, #060b16);
+      color: var(--text);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 100vh;
+    }
+
+    /* LEFT PANEL */
+    .sidebar {
+      background: var(--panel);
+      padding: 40px 30px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .title {
+      color: var(--muted);
+      margin: 6px 0 20px;
+    }
+
+    .bio {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .contact {
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* RIGHT PANEL */
+    .content {
+      padding: 40px 60px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin: 25px 0 50px;
+    }
+
+    .skill-group h3 {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--pill);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+
+    /* EXPERIENCE */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      margin-top: 30px;
+      position: relative;
+    }
+
+    .job {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .job::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .job::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 20px;
+      bottom: -30px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .job:last-child::after {
+      display: none;
+    }
+
+    .job-title {
+      font-weight: 600;
+    }
+
+    .company {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .employment {
+      font-size: 12px;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #13233f;
+      color: #94a3b8;
+      border: 1px solid #1e293b;
+    }
+
+    .date {
+      float: right;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .description {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- LEFT -->
+    <aside class="sidebar">
+      <img class="avatar" src="assets\adjie.png" alt="Profile photo" />
+      <h1>Adjie Salman</h1>
+      <div class="title">Research Assistant at the Chair of Mechatronics UDE</div>
+
+      <p class="bio">
+        Currently working on the project STRALI as a part of the Chair of Mechatronics at the University of Duisburg-Essen. Additionally, I conduct the Modellbildung und Simulation exercise for the Bachelor degree and occasionally supervises thesis
+      </p>
+
+      <div class="contact">
+        <div>📧 salmanadjie AT gmail.com</div>
+        <div>📍 Duisburg, DE</div>
+        <div>🔗 <a href="https://github.com/ratboitripleseven">GitHub</a> · <a href="https://www.linkedin.com/in/aws777/">LinkedIn</a> · <a href="https://orcid.org/0009-0008-8810-8476">ORCiD</a></div>
       </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Adjie Salman</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/adjie.png" alt="Adjie Salman Picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hi I am</p>
-        <h1 class="title">Adjie Salman</h1>
-        <marquee behavior="scroll" direction="left" style="color: #ff00ff; font-weight: bold;">Welcome to my 2000s style portfolio! Check out my skills and projects!</marquee>
-        <p class="section__text__p2">
-          Full-Time Research Assistant until June at IMECH UNI DUE
-        </p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/AJICV.pdf')"
-          >
-            CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            CONTACT
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn Profile"
-            class="icon"
-            onclick="location.href='https://www.linkedin.com/in/aws777/'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="Github Profile"
-            class="icon"
-            onclick="location.href='https://github.com/ratboitripleseven'"
-          />
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get to know more</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/aji.png"
-            alt="profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <ul>
-                <li><p>University of Duisburg-Essen</p></li>
-                <li><p>Huawei GmbH</p></li>
-                <li><p>SICK GmbH</p></li>
-              </ul>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>
-                M.Sc. Computer Engineering: Intelligent Networked Systems
-                <br />B.Sc. Computer Engineering: Communications
-              </p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              I just finished my Master's degree in May of 2024 Currently
-              Jobless please if you are interested or I have sent you an
-              application please let me have an interview I am begging you
-              please :')
-              I got a B.Sc and M.Sc from the Univerity of Duisburg-Essen. Both times
-              getting a computer engineering degree. I am more comfortable working in the field of
-              Machine Learning and Data Science. It started when I was doing my bachelor thesis discussing
-              Spiking Neural Network. Covering basically what it is, the current state of the research and where
-              it might have been applied. It motivated me to pursue masters with the Intelligent Networked Systems profile.
-              During my masters I learn a lot about what Machine Learning is and how Data Science is applied in different areas.
-              I have part-timed and interned in Huawei (a really big chinese company), SICK (a big german company) and my most 
-              cherished time: at the Univerity of Duisburg-Essen. Where for a whole year I got to develop a deep-learning pipeline.
-              I am very much open to new challenges now as I am a beggar not chooser so 
-              if you happen to have an opening please consider me
-            </p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#skills'"
-      />
-    </section>
-    <section id="skills">
-      <p class="section__text__p1">What I have got</p>
-      <h1 class="title">Skills</h1>
-      <div class="skill-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="skill-sub-title">Languages and Libraries</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Skill icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Python</h3>
-                  <p>Profficient</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Skill icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Pytorch</h3>
-                  <p>Proficient</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Skill icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Machine Learning</h3>
-                  <p>Proficient</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C++</h3>
-                  <p>Good</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Skill icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C#</h3>
-                  <p>Good</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="skill-sub-title">Dev Tools</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Skill icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Pycharm</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Skill icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>VSCode</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Skill icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                </div>
-              </article>
-            </div>
+    </aside>
+
+    <!-- RIGHT -->
+    <main class="content">
+      <h2>About Me</h2>
+
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="pill-list">
+            <span class="pill">C++</span>
+            <span class="pill">Python</span>
+            <span class="pill">English (C1)</span>
+            <span class="pill">German (B2)</span>
+            <span class="pill">Indonesian (Native)</span>
           </div>
         </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-    <section id="projects">
-      <p class="section__text__p1">What I have done so far</p>
-      <h1 class="title">Projects</h1>
-      <div class="skill-details-container">
-        <div class="about-skill-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img src="https://www.researchgate.net/publication/280584808/figure/fig1/AS:324966294802456@1454489410517/Mechanisms-of-bacterial-horizontal-gene-transfer.png" alt="Project 1" class="project-img" />
-              <figcaption>researchgate</figcaption>
-            </div>
-            <h2 class="skill-sub-title project-title">
-              Horizontal Gene Transfer Identifier
-            </h2>
-            <p>
-              I created pipeline for training models and inference to identify horizontally transferred genes
-            </p>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/ratboitripleseven/NewGenes'"
-              >
-                Github
-              </button>
-            </div>
+
+        <div class="skill-group">
+          <h3>Frameworks</h3>
+          <div class="pill-list">
+            <span class="pill">ROS2</span>
+            <span class="pill">Pytorch</span>
+            <span class="pill">UE5</span>
+            <span class="pill">Scikit-Learn</span>
           </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/sarscov2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-              <figcaption>Wikipedia</figcaption>
-            </div>
-            <h2 class="skill-sub-title project-title">
-              SARS-CoV-2 Variants Identifier
-            </h2>
-            <p>Group project: creating a pipeline that is able to find covid lineages </p>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/DSiB-G2/G2-CovPipeline'"
-              >
-                Github
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/data-dreams.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="skill-sub-title project-title">Degree Recommender</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://thedatadreams3-gmail-com.github.io/'"
-              >
-                Live Demo
-              </button>
-            </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Interests</h3>
+          <div class="pill-list">
+            <span class="pill">Guitar</span>
+            <span class="pill">Gaming</span>
+            <span class="pill">Chilling</span>
           </div>
         </div>
       </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">I am begging you to</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/GW5_Wu5bMAA3I7t.jpeg"
-            alt="profile picture"
-            class="about-pic"
-          />
+
+      <h2>Experience</h2>
+
+      <div class="timeline">
+        <div class="job">
+          <span class="date">01/2025 – Present</span>
+          <div class="job-title">Research Assistant <span class="employment">Full-time</span></div>
+          <div class="company">University of Duisburg-Essen</div>
+          <div class="description">
+            Chair of <a href="https://www.uni-due.de/mechatronik/">Mechatronics</a>
+            <ul>
+              <li><a href="https://www.uni-due.de/mechatronik/forschung/vera.php">VERA</a></li>
+              <li><a href="https://www.uni-due.de/mechatronik/forschung/cobotank">COBOTANK</a></li>
+              <li><a href="https://www.uni-due.de/mechatronik/forschung/strali.php">STRALI</a></li>
+            <ul>
+          </div>
         </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon email-icon"
-          />
-          <p>
-            <a href="mailto:salmanadjie@gmail.com">salmanadjie@gmail.com</a>
-          </p>
+
+        <div class="job">
+          <span class="date">06/2022 – 10/2023</span>
+          <div class="job-title">Student Assistant <span class="employment">Part-time</span></div>
+          <div class="company">University of Duisburg-Essen</div>
+          <div class="description">
+            Intelligent Systems
+            <ul>
+              <li>Training and evaluation of Deep-Learning Architectures (CNN, LSTM, GRU, Transformer) of images and sequential data</li>
+              <li>Assisting in choosing evaluation methods for deep learning models</li>
+            <ul>
+          </div>
         </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/aws777/">LinkedIn</a></p>
+
+        <div class="job">
+          <span class="date">08/2021 – 03/2022</span>
+          <div class="job-title">Internship <span class="employment">Full-time</span></div>
+          <div class="company">Huawei Technologies GmbH</div>
+          <div class="description">
+            Openlab Düsseldorf
+            <ul>
+              <li>Daily maintenance of Openlab Düsseldorf</li>
+              <li>Server maintenance of remote testing site</li>
+              <li>Analysis of the Matter-Home-Protocols</li>
+            <ul>
+          </div>
         </div>
+
+        <div class="job">
+          <span class="date">02/2021 – 08/2021</span>
+          <div class="job-title">Working Student <span class="employment">Part-time</span></div>
+          <div class="company">Huawei Technologies GmbH</div>
+          <div class="description">
+            Openlab Düsseldorf
+            <ul>
+              <li>Assisting in the setup of Openlab Düsseldorf within the department of Programming and Engineering of the Munich Research Center</li>
+              <li>Testing of undisclosed OS</li>
+              <li>Testing of partner softwares within Android and undisclosed OS</li>
+            <ul>
+          </div>
+        </div>
+
       </div>
-    </section>
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-      <p>PLEASE I AM BEGGING YOU TO EMPLOY ME</p>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+    </main>
+  </div>
+
+</body>
 </html>
